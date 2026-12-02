@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/ASP.NET Core/">
+    <Project Path="BootstrapConfirmationApp/BootstrapConfirmationApp.csproj" />
+  </Folder>
+  <Folder Name="/ASP.NET Core/Libaries/">
+    <Project Path="CommonLibrary/CommonLibrary.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="readme.md" />
   </Folder>
