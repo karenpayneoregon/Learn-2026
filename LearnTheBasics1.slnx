@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Console projects/" />
+  <Folder Name="/Console projects/Spectre Console/">
+    <Project Path="ConsoleUserInputSamplesApp/ConsoleUserInputSamplesApp.csproj" />
+  </Folder>
+  <Folder Name="/Console projects/Spectre Console/Libraries/">
+    <Project Path="SpectreConsoleHelperLibrary/SpectreConsoleHelperLibrary.csproj" />
+    <Project Path="SpectreConsoleInputsLibrary/SpectreConsoleInputsLibrary.csproj" />
+  </Folder>
+  <Folder Name="/Native/">
+    <Project Path="NativeConsoleApp1/NativeConsoleApp1.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="readme.md" />
+  </Folder>
+</Solution>
