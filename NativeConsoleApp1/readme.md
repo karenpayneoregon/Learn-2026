@@ -1,0 +1,3 @@
+# About 
+
+Plain console project
