@@ -1,6 +1,7 @@
 ﻿using Spectre.Console;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using ConsoleUserInputSamplesApp.Models;
 using static System.Globalization.DateTimeFormatInfo;
 
 namespace SpectreConsoleInputsLibrary;
@@ -60,6 +61,14 @@ public class Prompts
                     .PromptStyle(PromptStyleColor));
     }
 
+    public static Gender GetGender()
+    {
+        return AnsiConsole.Prompt(
+            new SelectionPrompt<Gender>()
+                .Title($"[{PromptColor}]Select gender[/]:")
+                .PageSize(3)
+                .AddChoices(Gender.Male, Gender.Female, Gender.Other));
+    }
     /// <summary>
     /// Ask for an int with validation, with optional prompt
     /// </summary>
@@ -155,7 +164,7 @@ public class Prompts
     /// Prompt for a DateOnly, with optional prompt and default as 
     /// </summary>
     /// <returns>A nullable DateOnly</returns>
-    public static DateOnly? GetDateOnly(DateOnly? defaultDate)
+    public static DateOnly? GetDateOnly(DateOnly? defaultDate = null)
     {
         var defaultValue = new DateOnly(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
         if (defaultDate.HasValue)

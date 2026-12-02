@@ -1,16 +1,19 @@
 <Solution>
-  <Folder Name="/Console projects/" />
-  <Folder Name="/Console projects/Spectre Console/">
-    <Project Path="ConsoleUserInputSamplesApp/ConsoleUserInputSamplesApp.csproj" />
-  </Folder>
-  <Folder Name="/Console projects/Spectre Console/Libraries/">
-    <Project Path="SpectreConsoleHelperLibrary/SpectreConsoleHelperLibrary.csproj" />
-    <Project Path="SpectreConsoleInputsLibrary/SpectreConsoleInputsLibrary.csproj" />
-  </Folder>
-  <Folder Name="/Native/">
-    <Project Path="NativeConsoleApp1/NativeConsoleApp1.csproj" />
-  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="readme.md" />
+  </Folder>
+  <Folder Name="/The basics/" />
+  <Folder Name="/The basics/Console projects/" />
+  <Folder Name="/The basics/Console projects/Native/">
+    <Project Path="NativeConsoleApp1/NativeConsoleApp1.csproj" />
+  </Folder>
+  <Folder Name="/The basics/Console projects/Spectre Console/">
+    <Project Path="ConsoleUserInputSamplesApp/ConsoleUserInputSamplesApp.csproj" />
+    <Project Path="SpectreConsoleMenuApp/SpectreConsoleMenuApp.csproj" />
+  </Folder>
+  <Folder Name="/The basics/Console projects/Spectre Console/Libraries/">
+    <Project Path="ModelFormatLibrary/ModelFormatLibrary.csproj" />
+    <Project Path="SpectreConsoleHelperLibrary/SpectreConsoleHelperLibrary.csproj" />
+    <Project Path="SpectreConsoleInputsLibrary/SpectreConsoleInputsLibrary.csproj" />
   </Folder>
 </Solution>

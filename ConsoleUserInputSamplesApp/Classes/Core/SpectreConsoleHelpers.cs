@@ -323,6 +323,19 @@ namespace ConsoleUserInputSamplesApp.Classes.Core
         }
 
         /// <summary>
+        /// Writes an empty line to the console output for pills.
+        /// </summary>
+        /// <remarks>
+        /// This method outputs a single newline character to the console, effectively creating
+        /// a blank line in the console output. It can be used to improve readability or separate
+        /// sections of output.
+        /// </remarks>
+        public static void EmptyLine()
+        {
+            Console.WriteLine("\n");
+        }
+
+        /// <summary>
         /// Writes a <see cref="Table"/> to the console with the specified alignment.
         /// </summary>
         /// <param name="table">The <see cref="Table"/> to be written to the console.</param>

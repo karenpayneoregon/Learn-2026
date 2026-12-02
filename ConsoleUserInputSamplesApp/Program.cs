@@ -1,4 +1,5 @@
-﻿using ConsoleUserInputSamplesApp.Classes.Core;
+﻿using ConsoleUserInputSamplesApp.Classes;
+using ConsoleUserInputSamplesApp.Classes.Core;
 using Spectre.Console;
 
 namespace ConsoleUserInputSamplesApp
@@ -7,7 +8,7 @@ namespace ConsoleUserInputSamplesApp
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            var person = Samples.GetPerson();
             SpectreConsoleHelpers.ExitPrompt(Justify.Left);
         }
     }
