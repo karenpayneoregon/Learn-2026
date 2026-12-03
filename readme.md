@@ -13,6 +13,7 @@ New projects will be added and an article to back up the code soon.
 - Basic C# programming
 - Debugging and troubleshooting
 - Project structure and organization
+- Entity Framework Core
 - Refactoring and code quality
 - Modern .NET features and best practices
 - Refactoring techniques and patterns
