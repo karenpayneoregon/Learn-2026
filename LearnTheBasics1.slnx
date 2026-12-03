@@ -5,6 +5,7 @@
   <Folder Name="/ASP.NET Core/Libaries/">
     <Project Path="CommonLibrary/CommonLibrary.csproj" />
   </Folder>
+  <Folder Name="/Debugging/" />
   <Folder Name="/Solution Items/">
     <File Path="readme.md" />
   </Folder>
@@ -22,4 +23,5 @@
     <Project Path="SpectreConsoleHelperLibrary/SpectreConsoleHelperLibrary.csproj" />
     <Project Path="SpectreConsoleInputsLibrary/SpectreConsoleInputsLibrary.csproj" />
   </Folder>
+  <Folder Name="/Working with data/" />
 </Solution>
