@@ -11,7 +11,9 @@
     <File Path="readme.md" />
   </Folder>
   <Folder Name="/The basics/" />
-  <Folder Name="/The basics/Console projects/" />
+  <Folder Name="/The basics/Console projects/">
+    <Project Path="SecretBasicApp/SecretBasicApp.csproj" />
+  </Folder>
   <Folder Name="/The basics/Console projects/Native/">
     <Project Path="NativeConsoleApp1/NativeConsoleApp1.csproj" />
   </Folder>
