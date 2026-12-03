@@ -6,6 +6,7 @@
     <Project Path="CommonLibrary/CommonLibrary.csproj" />
   </Folder>
   <Folder Name="/Debugging/" />
+  <Folder Name="/Scripts/" />
   <Folder Name="/Solution Items/">
     <File Path="readme.md" />
   </Folder>
