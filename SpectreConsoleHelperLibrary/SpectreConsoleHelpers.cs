@@ -331,7 +331,7 @@ public static class SpectreConsoleHelpers
     /// <exception cref="ArgumentOutOfRangeException">
     /// Thrown when the specified <paramref name="alignment"/> is not a valid <see cref="Justify"/> value.
     /// </exception>
-    private static void WriteAligned(Table table, Justify alignment)
+    public static void WriteAligned(Table table, Justify alignment)
     {
         AnsiConsole.Write(alignment switch
         {
