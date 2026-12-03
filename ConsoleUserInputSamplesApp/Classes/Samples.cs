@@ -1,7 +1,9 @@
 ﻿using ConsoleUserInputSamplesApp.Classes.Core;
 using ConsoleUserInputSamplesApp.Models;
-using SpectreConsoleInputsLibrary;
+using ConsoleUserInputSamplesApp.Validators;
+using FluentValidation.Results;
 using Spectre.Console;
+using SpectreConsoleInputsLibrary;
 
 namespace ConsoleUserInputSamplesApp.Classes;
 
@@ -41,6 +43,43 @@ internal class Samples
 
         return person;
     }
+
+    public static void ValidatePerson()
+    {
+        var people = MockedData.People();
+
+        var person = people[4];
+
+        var validator = new PersonValidator();
+        var result = validator.Validate(person);
+        
+    }
+
+    public static void PrintValidPerson(int index, Person person)
+    {
+        var table = new Table().Border(TableBorder.Rounded)
+            .AddColumn("[bold yellow]Index[/]")
+            .AddColumn("[bold green]First Name[/]")
+            .AddColumn("[bold green]Last Name[/]")
+            .AddColumn("[bold cyan]Birth Date[/]");
+
+        table.AddRow($"[yellow]{index}[/]", $"[green]{person.FirstName.ConsoleEscape()}[/]",
+            $"[green]{person.LastName.ConsoleEscape()}[/]", $"[cyan]{person.BirthDate:yyyy-MM-dd}[/]");
+
+        AnsiConsole.Write(table);
+    }
+
+    public static void PrintValidationErrors(int index, List<ValidationFailure> resultErrors)
+    {
+        var table = new Table().Border(TableBorder.Rounded)
+            .AddColumn(new TableColumn($"[red]Validation Errors for Person at Index {index}[/]").Centered())
+            .AddColumn(new TableColumn("[yellow]Error Message[/]").Centered());
+
+        foreach (var error in resultErrors) table.AddRow($"[bold]{error.PropertyName}[/]", error.ErrorMessage.ConsoleEscape());
+
+        AnsiConsole.Write(table);
+    }
+
     public static void ViewPerson(Person person)
     {
         Console.Clear();
@@ -56,7 +95,7 @@ internal class Samples
         AnsiConsole.MarkupLine($"[bold yellow]Birth Date:[/] {person.BirthDate:yyyy-MM-dd}");
     }
     
-    public static void ViewPersonList(List<Person> persons)
+    public static void ViewPersonList()
     {
         Console.Clear();
 
@@ -65,15 +104,28 @@ internal class Samples
         SpectreConsoleHelpers.EmptyLine();
 
         var table = new Table();
+        
         table.AddColumn("ID");
         table.AddColumn("First Name");
         table.AddColumn("Last Name");
         table.AddColumn("Gender");
         table.AddColumn("Birth Date");
-        foreach (var person in persons)
+        
+        var people = MockedData.People();
+
+        foreach (var person in people)
         {
-            table.AddRow(person.Id.ToString(), person.FirstName, person.LastName, person.Gender, person.BirthDate.ToString("yyyy-MM-dd"));
+            
+            table.AddRow(
+                person.Id.ToString(), 
+                person.FirstName, 
+                person.LastName, 
+                person.Gender.ToString(), 
+                person.BirthDate.ToString());
+            
         }
+        
         AnsiConsole.Write(table);
+        
     }
 }

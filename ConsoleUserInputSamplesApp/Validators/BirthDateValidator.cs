@@ -6,6 +6,13 @@ using Microsoft.Extensions.Configuration;
 
 namespace ConsoleUserInputSamplesApp.Validators;
 
+/// <summary>
+/// Provides validation rules for the <see cref="ConsoleUserInputSamplesApp.Models.Person.BirthDate"/> property.
+/// </summary>
+/// <remarks>
+/// Ensures that the birthdate is within a valid range, where the year is greater than a minimum year
+/// derived from the application's validation settings and less than or equal to the current year.
+/// </remarks>
 public class BirthDateValidator : AbstractValidator<Person>
 {
 

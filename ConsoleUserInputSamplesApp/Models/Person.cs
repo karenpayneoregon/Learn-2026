@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using SpectreConsoleInputsLibrary.Models;
 
 namespace ConsoleUserInputSamplesApp.Models;
 

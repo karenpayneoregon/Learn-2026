@@ -1,4 +1,4 @@
-﻿namespace ConsoleUserInputSamplesApp.Models;
+﻿namespace SpectreConsoleInputsLibrary.Models;
 
 public enum Gender
 {

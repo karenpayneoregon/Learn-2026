@@ -1,7 +1,7 @@
 ﻿using Spectre.Console;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using ConsoleUserInputSamplesApp.Models;
+using SpectreConsoleInputsLibrary.Models;
 using static System.Globalization.DateTimeFormatInfo;
 
 namespace SpectreConsoleInputsLibrary;
