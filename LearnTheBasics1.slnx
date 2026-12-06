@@ -26,5 +26,9 @@
     <Project Path="SpectreConsoleHelperLibrary/SpectreConsoleHelperLibrary.csproj" />
     <Project Path="SpectreConsoleInputsLibrary/SpectreConsoleInputsLibrary.csproj" />
   </Folder>
+  <Folder Name="/The basics/Window Forms/">
+    <File Path="readme1.md" />
+    <Project Path="WinFormsCodeSamplesApp1/WinFormsCodeSamplesApp1.csproj" />
+  </Folder>
   <Folder Name="/Working with data/" />
 </Solution>

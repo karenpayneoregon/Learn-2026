@@ -8,7 +8,8 @@ namespace ConsoleUserInputSamplesApp
     {
         static void Main(string[] args)
         {
-            var person = Samples.GetPerson();
+            //var person = Samples.GetPerson();
+            Samples.ExceptionExample();
             SpectreConsoleHelpers.ExitPrompt(Justify.Left);
         }
     }

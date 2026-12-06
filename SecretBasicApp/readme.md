@@ -15,6 +15,10 @@ This project demonstrates how to store `sensitive information` that should not b
 - Install-Package Microsoft.Extensions.Hosting
 - Install-Package Microsoft.Extensions.Configuration.UserSecrets
 
+## How to use
+
+See [ASP.NET Core/Razor pages Secret Manager](https://dev.to/karenpayneoregon/aspnet-corerazor-pages-secret-manager-3183) instruction to setup.
+
 ## On disk
 
 ```json
@@ -37,6 +41,8 @@ This project demonstrates how to store `sensitive information` that should not b
 ```
 
 ## In memory
+
+
 
 ```json
 {

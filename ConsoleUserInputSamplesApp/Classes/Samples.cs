@@ -128,4 +128,18 @@ internal class Samples
         AnsiConsole.Write(table);
         
     }
+
+    public static void ExceptionExample()
+    {
+        try
+        {
+            var lines = File.ReadAllLines("nonexistentfile.txt");
+        }
+        catch (Exception exception)
+        {
+            AnsiConsole.WriteException(exception,
+                ExceptionFormats.ShortenEverything | 
+                ExceptionFormats.ShowLinks);
+        }
+    }
 }
