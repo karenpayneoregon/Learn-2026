@@ -3,4 +3,4 @@
 
 ## Color mode
 
-See `Program.cs`
+See `Program.cs` for color mode configuration.
