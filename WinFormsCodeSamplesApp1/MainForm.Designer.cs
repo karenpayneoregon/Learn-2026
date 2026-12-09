@@ -32,6 +32,7 @@
             ColorModeCheckBox = new CheckBox();
             CloseButton = new Button();
             groupBox1 = new GroupBox();
+            groupBox2 = new GroupBox();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -81,11 +82,23 @@
             groupBox1.Text = "groupBox1";
             groupBox1.VisualStylesMode = VisualStylesMode.Net11;
             // 
+            // groupBox2
+            // 
+            groupBox2.FlatStyle = FlatStyle.Popup;
+            groupBox2.Location = new Point(401, 12);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(337, 279);
+            groupBox2.TabIndex = 2;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "groupBox2";
+            groupBox2.VisualStylesMode = VisualStylesMode.Net11;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(766, 393);
+            Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Controls.Add(panel1);
             Name = "MainForm";
@@ -102,5 +115,6 @@
         private Button CloseButton;
         private CheckBox ColorModeCheckBox;
         private GroupBox groupBox1;
+        private GroupBox groupBox2;
     }
 }
