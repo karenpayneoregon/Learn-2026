@@ -9,18 +9,13 @@ namespace NativeConsoleApp1
 {
     internal partial class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            BasicSamples.StringToIntRight();
+            //BasicSamples.EqualityComparerNet11Demo();
+            await BasicSamples.ReadAllLinesDemo();
 
-            
-            
-            int.TryParsePartial(
-                "32C",
-                NumberStyles.Number,
-                CultureInfo.InvariantCulture,
-                out int result,
-                out int consumed);
+
+
 
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);

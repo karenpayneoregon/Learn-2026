@@ -8,6 +8,7 @@ internal partial class Program
     [ModuleInitializer]
     public static void Init()
     {
+        Console.Title = "Learn the Basics";
         SpectreConsoleHelpers.SetEncoding();
     }
 }

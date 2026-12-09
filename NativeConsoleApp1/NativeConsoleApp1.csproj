@@ -15,4 +15,14 @@
     <ProjectReference Include="..\SpectreConsoleHelperLibrary\SpectreConsoleHelperLibrary.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="TextFiles\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="TextFiles\People.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

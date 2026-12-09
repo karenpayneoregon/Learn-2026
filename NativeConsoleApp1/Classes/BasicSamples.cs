@@ -123,23 +123,93 @@ public class BasicSamples
     /// to parse a string into an integer while also determining the number of characters consumed during parsing.
     /// </summary>
     /// <remarks>
-    /// This method showcases how to parse a string containing numeric and non-numeric characters 
-    /// using the <c>TryParsePartial</c> method, which allows partial parsing of the input string.
-    /// The method outputs the parsed integer value and the number of characters consumed during parsing.
-    ///
-    /// .NET 11 and later versions
+    /// This method processes a list of temperature strings containing numeric and non-numeric characters.
+    /// It uses the <c>TryParsePartial</c> method to extract the numeric portion of each string, 
+    /// determine the number of characters consumed during parsing, and display the results.
     /// </remarks>
     public static void TryParsePartialDemo()
     {
-        int.TryParsePartial(
-            "32C",
-            NumberStyles.Number,
-            CultureInfo.InvariantCulture,
-            out int result,
-            out int consumed);
+        List<string> temperatures = ["32C", "45F", "28C"];
+        
+        foreach (var (index, temperature) in temperatures.Index())
+        {
 
-        Console.WriteLine(result);
-        Console.WriteLine(consumed);
+            int.TryParsePartial(
+                temperature,
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out int result,
+                out int consumed);
+            var lastCharacter = temperature[^1];
+
+            AnsiConsole.MarkupLine($"{index,-4}Temperature: [yellow]{result}[/][green bold]{lastCharacter}[/]");
+        }
+    }
+    
+    /// <summary>
+    /// Demonstrates how to format a numeric value as a string using different culture-specific format providers.
+    /// </summary>
+    /// <remarks>
+    /// This method showcases the use of <see cref="CultureInfo.InvariantCulture"/>, 
+    /// <see cref="CultureInfo.CurrentCulture"/>, and specific cultures such as "en-US" and "fr-FR" 
+    /// to format a numeric value with two decimal places.
+    /// </remarks>
+    public static void FormatProviderDemo()
+    {
+        var number = 1_234_567.89;
+
+        // Using InvariantCulture
+        var invariantFormatted = number.ToString("N2", CultureInfo.InvariantCulture);
+        AnsiConsole.MarkupLine($"[green]InvariantCulture:[/] {invariantFormatted}");
+
+        // Using CurrentCulture
+        var currentFormatted = number.ToString("N2", CultureInfo.CurrentCulture);
+        AnsiConsole.MarkupLine($"  [green]CurrentCulture:[/] {currentFormatted}");
+
+        // Using US Culture
+        var usCulture = CultureInfo.GetCultureInfo("en-US");
+        var usFormatted = number.ToString("N2", usCulture);
+        AnsiConsole.MarkupLine($"      [green]US Culture:[/] {usFormatted}");
+
+        // Using French Culture
+        var frenchCulture = CultureInfo.GetCultureInfo("fr-FR");
+        var frenchFormatted = number.ToString("N2", frenchCulture);
+        AnsiConsole.MarkupLine($"  [green]French Culture:[/] {frenchFormatted}");
+    }
+
+    public static void EqualityComparerNet11Demo()
+    {
+        // Create an equality comparer based on a key selector
+        var byName = EqualityComparer<(string Name, int Age)>
+            .Create(p => p.Name);
+
+        var people = new HashSet<(string Name, int Age)>(byName)
+        {
+            ("Karen", 30),
+            ("Bob", 25),
+            ("Karen", 40), // Duplicate by name — not added
+        };
+        Console.WriteLine(people.Count); // 2 
+    }
+
+    public static async Task ReadAllLinesDemo()
+    {
+        const string path = "TextFiles\\People.txt";
+
+        if (!File.Exists(path))
+        {
+            AnsiConsole.MarkupLine($"[red]File not found: {path}[/]");
+            return;
+        }
+
+        string[] lines = await File.ReadAllLinesAsync(path);
+
+        for (var index = 0; index < lines.Length; index++)
+        {
+            AnsiConsole.MarkupLine($"[green]{index + 1,2}[/]: {lines[index]}");
+        }
+
+        AnsiConsole.MarkupLine($"\nTotal lines: {lines.Length}");
     }
 
 

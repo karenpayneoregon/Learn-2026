@@ -41,7 +41,7 @@
             panel1.Controls.Add(ColorModeCheckBox);
             panel1.Controls.Add(CloseButton);
             panel1.Dock = DockStyle.Bottom;
-            panel1.Location = new Point(0, 335);
+            panel1.Location = new Point(0, 312);
             panel1.Name = "panel1";
             panel1.Size = new Size(766, 58);
             panel1.TabIndex = 0;
@@ -50,6 +50,8 @@
             // 
             ColorModeCheckBox.Appearance = Appearance.ToggleSwitch;
             ColorModeCheckBox.AutoSize = true;
+            ColorModeCheckBox.Checked = true;
+            ColorModeCheckBox.CheckState = CheckState.Checked;
             ColorModeCheckBox.Location = new Point(24, 21);
             ColorModeCheckBox.Name = "ColorModeCheckBox";
             ColorModeCheckBox.Size = new Size(116, 17);
@@ -97,7 +99,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(766, 393);
+            ClientSize = new Size(766, 370);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Controls.Add(panel1);
