@@ -177,8 +177,17 @@ public class BasicSamples
         AnsiConsole.MarkupLine($"  [green]French Culture:[/] {frenchFormatted}");
     }
 
+    /// <summary>
+    /// Demonstrates the use of a key-based equality comparer to identify and group tuples by their name.
+    /// </summary>
+    /// <remarks>
+    /// This method creates an equality comparer using <see cref="EqualityComparer{T}.Create(Func{T, TKey})"/> 
+    /// to compare tuples based on their <c>Name</c> property. A <see cref="HashSet{T}"/> is then used to store 
+    /// tuples, ensuring that only one tuple per unique name is added.
+    /// </remarks>
     public static void EqualityComparerNet11Demo()
     {
+        
         // Create an equality comparer based on a key selector
         var byName = EqualityComparer<(string Name, int Age)>
             .Create(p => p.Name);
@@ -189,7 +198,9 @@ public class BasicSamples
             ("Bob", 25),
             ("Karen", 40), // Duplicate by name — not added
         };
+        
         Console.WriteLine(people.Count); // 2 
+        
     }
 
     public static async Task ReadAllLinesDemo()
@@ -202,7 +213,7 @@ public class BasicSamples
             return;
         }
 
-        string[] lines = await File.ReadAllLinesAsync(path);
+        var lines = await File.ReadAllLinesAsync(path);
 
         for (var index = 0; index < lines.Length; index++)
         {
