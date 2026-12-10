@@ -1,4 +1,5 @@
-﻿using Spectre.Console;
+﻿using System.Diagnostics;
+using Spectre.Console;
 using SpectreConsoleHelperLibrary;
 using System.Globalization;
 
@@ -221,6 +222,38 @@ public class BasicSamples
         }
 
         AnsiConsole.MarkupLine($"\nTotal lines: {lines.Length}");
+    }
+    
+    /// <summary>
+    /// Demonstrates how to execute external processes asynchronously and capture their output.
+    /// </summary>
+    /// <remarks>
+    /// This method showcases the usage of <see cref="Process.RunAndCaptureTextAsync(string, string[])"/> 
+    /// to run external commands such as "git --version", "cmd.exe /c type TextFiles\\People.txt", 
+    /// and "dotnet --help". It captures the standard output and error streams, and processes the results.
+    /// </remarks>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    public static async Task RunAndCaptureTextAsyncDemo()
+    {
+        var result = await Process.RunAndCaptureTextAsync(
+            "git", ["--version"]);
+
+        if (result.ExitStatus.ExitCode == 0)
+            Console.WriteLine(result.StandardOutput.TrimEnd());
+
+
+        var result1 = await Process.RunAndCaptureTextAsync(
+            "cmd.exe",
+            ["/c", "type", "TextFiles\\People.txt"]);
+
+        Console.WriteLine(result1.ExitStatus.ExitCode == 0 ?
+            result1.StandardOutput : result1.StandardError);
+
+
+        var output = Process.RunAndCaptureText(
+            "dotnet", ["--help"]);
+        if (output.ExitStatus.ExitCode == 0)
+            Console.WriteLine(output.StandardOutput.TrimEnd());
     }
 
 

@@ -1,8 +1,9 @@
-﻿using System.Globalization;
-using System.Numerics;
-using NativeConsoleApp1.Classes;
+﻿using NativeConsoleApp1.Classes;
 using Spectre.Console;
 using SpectreConsoleHelperLibrary;
+using System.Diagnostics;
+using System.Globalization;
+using System.Numerics;
 using System.Text;
 
 namespace NativeConsoleApp1
@@ -11,10 +12,12 @@ namespace NativeConsoleApp1
     {
         static async Task Main(string[] args)
         {
+            
+            await Task.Delay(1);
             //BasicSamples.EqualityComparerNet11Demo();
-            await BasicSamples.ReadAllLinesDemo();
+            //await BasicSamples.ReadAllLinesDemo();
 
-
+            
 
 
             string query = "Get %APPDATA%";
