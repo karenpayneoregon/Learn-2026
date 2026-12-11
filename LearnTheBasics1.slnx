@@ -26,6 +26,9 @@
     <Project Path="SpectreConsoleHelperLibrary/SpectreConsoleHelperLibrary.csproj" />
     <Project Path="SpectreConsoleInputsLibrary/SpectreConsoleInputsLibrary.csproj" />
   </Folder>
+  <Folder Name="/The basics/Console projects/Templates/">
+    <Project Path="ConsoleNet11Template/ConsoleNet11Template.csproj" Id="46d43ca3-3aa3-439f-a58c-e271f306353f" />
+  </Folder>
   <Folder Name="/The basics/Window Forms/">
     <File Path="readme1.md" />
     <Project Path="WinFormsCodeSamplesApp1/WinFormsCodeSamplesApp1.csproj" />
