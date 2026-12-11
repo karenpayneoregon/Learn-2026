@@ -177,6 +177,27 @@ public class BasicSamples
         var frenchFormatted = number.ToString("N2", frenchCulture);
         AnsiConsole.MarkupLine($"  [green]French Culture:[/] {frenchFormatted}");
     }
+    
+    public static void CharAddStringComparisonDemo()
+    {
+        string str1 = "Hello";
+        string str2 = "hello";
+        // Case-sensitive comparison
+        bool caseSensitiveEqual = str1.Equals(str2);
+        Console.WriteLine($"Case-sensitive equal: {caseSensitiveEqual}"); // False
+        // Case-insensitive comparison
+        bool caseInsensitiveEqual = str1.Equals(str2, StringComparison.OrdinalIgnoreCase);
+        Console.WriteLine($"Case-insensitive equal: {caseInsensitiveEqual}"); // True
+
+
+        char chA = 'A';
+        char chB = 'B';
+
+        Console.WriteLine(chA.Equals('a',
+            StringComparison.CurrentCultureIgnoreCase));
+
+        Console.WriteLine('b'.Equals(chB));
+    }
 
     /// <summary>
     /// Demonstrates the use of a key-based equality comparer to identify and group tuples by their name.
@@ -214,7 +235,9 @@ public class BasicSamples
             return;
         }
 
-        var lines = await File.ReadAllLinesAsync(path);
+        var cancellationTokenSource = new CancellationTokenSource(new TimeSpan(0, 0, 30));
+        var cancellationToken = cancellationTokenSource.Token;
+        var lines = await File.ReadAllLinesAsync(path, cancellationToken);
 
         for (var index = 0; index < lines.Length; index++)
         {
