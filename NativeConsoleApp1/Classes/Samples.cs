@@ -2,10 +2,11 @@
 using Spectre.Console;
 using SpectreConsoleHelperLibrary;
 using System.Globalization;
+using Serilog;
 
 namespace NativeConsoleApp1.Classes;
 
-public class BasicSamples
+public class Samples
 {
     /// <summary>
     /// Demonstrates an incorrect attempt to parse a string into an integer, 
@@ -87,7 +88,7 @@ public class BasicSamples
         return string.Concat(value.Where(char.IsDigit));
     }
 
-    
+
     /// <summary>
     /// Demonstrates a correct approach to safely parse a string into an integer using <see cref="int.TryParse(string, out int)"/>.
     /// </summary>
@@ -120,6 +121,29 @@ public class BasicSamples
     }
 
     /// <summary>
+    /// Logs an exception using Serilog and displays a confirmation message in the console.
+    /// </summary>
+    /// <remarks>
+    /// This method demonstrates how to log an exception using the Serilog library. 
+    /// It catches a test exception and logs it with an error message.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown to simulate an error for logging purposes.
+    /// </exception>
+    public static void ErrorLogging()
+    {
+        try
+        {
+            throw new InvalidOperationException("This is a test exception for logging.");
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "An error occurred in the application.");
+            Console.WriteLine("Error logged successfully.");
+        }
+    }
+
+    /// <summary>
     /// Demonstrates the use of <see cref="int.TryParsePartial(string, NumberStyles, IFormatProvider, out int, out int)"/> 
     /// to parse a string into an integer while also determining the number of characters consumed during parsing.
     /// </summary>
@@ -131,7 +155,7 @@ public class BasicSamples
     public static void TryParsePartialDemo()
     {
         List<string> temperatures = ["32C", "45F", "28C"];
-        
+
         foreach (var (index, temperature) in temperatures.Index())
         {
 
@@ -144,9 +168,10 @@ public class BasicSamples
             var lastCharacter = temperature[^1];
 
             AnsiConsole.MarkupLine($"{index,-4}Temperature: [yellow]{result}[/][green bold]{lastCharacter}[/]");
+            Log.Information("Temperature {T} last char {LC}", result, lastCharacter);
         }
     }
-    
+
     /// <summary>
     /// Demonstrates how to format a numeric value as a string using different culture-specific format providers.
     /// </summary>
@@ -177,7 +202,7 @@ public class BasicSamples
         var frenchFormatted = number.ToString("N2", frenchCulture);
         AnsiConsole.MarkupLine($"  [green]French Culture:[/] {frenchFormatted}");
     }
-    
+
     public static void CharAddStringComparisonDemo()
     {
         string str1 = "Hello";
@@ -209,7 +234,7 @@ public class BasicSamples
     /// </remarks>
     public static void EqualityComparerNet11Demo()
     {
-        
+
         // Create an equality comparer based on a key selector
         var byName = EqualityComparer<(string Name, int Age)>
             .Create(p => p.Name);
@@ -220,9 +245,9 @@ public class BasicSamples
             ("Bob", 25),
             ("Karen", 40), // Duplicate by name — not added
         };
-        
+
         Console.WriteLine(people.Count); // 2 
-        
+
     }
 
     public static async Task ReadAllLinesDemo()
@@ -246,7 +271,7 @@ public class BasicSamples
 
         AnsiConsole.MarkupLine($"\nTotal lines: {lines.Length}");
     }
-    
+
     /// <summary>
     /// Demonstrates how to execute external processes asynchronously and capture their output.
     /// </summary>

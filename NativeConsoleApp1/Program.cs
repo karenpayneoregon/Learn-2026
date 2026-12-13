@@ -14,8 +14,9 @@ namespace NativeConsoleApp1
         {
             
             await Task.Delay(1);
-            //BasicSamples.EqualityComparerNet11Demo();
-            await BasicSamples.ReadAllLinesDemo();
+            Samples.ErrorLogging();
+            Samples.TryParsePartialDemo();
+            //await Samples.ReadAllLinesDemo();
 
            		
 
