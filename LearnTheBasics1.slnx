@@ -5,6 +5,9 @@
   <Folder Name="/ASP.NET Core/Libaries/">
     <Project Path="CommonLibrary/CommonLibrary.csproj" />
   </Folder>
+  <Folder Name="/Common/">
+    <Project Path="EntityFrameworkLibrary/EntityFrameworkLibrary.csproj" Id="b727a676-5d58-44f8-a027-7770eeba5aba" />
+  </Folder>
   <Folder Name="/Debugging/" />
   <Folder Name="/Scripts/" />
   <Folder Name="/Solution Items/">

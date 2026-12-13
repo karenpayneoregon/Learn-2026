@@ -7,7 +7,7 @@ namespace ConsoleNet11Template
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Console.WriteLine($"MainConnection {DataConnections.Instance.MainConnection}");
             SpectreConsoleHelpers.ExitPrompt(Justify.Left);
         }
     }

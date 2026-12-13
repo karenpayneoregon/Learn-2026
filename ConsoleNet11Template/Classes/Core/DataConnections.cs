@@ -26,7 +26,7 @@ namespace ConsoleNet11Template.Classes.Core
         {
 
             Configuration = DataOperations.ConfigurationBuilder().Build();
-            MainConnection = Configuration.GetConnectionString("MainConnection");
+            MainConnection = Configuration.GetConnectionString(nameof(MainConnection));
         }
     }
 }
