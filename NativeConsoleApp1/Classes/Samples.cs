@@ -239,13 +239,22 @@ public partial class Samples
     /// </remarks>
     public static void RegexAnyNewLineDemo()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+
+
         string text = "line1\r\nline2\u0085line3\u2028line4";
 
         // RegexOptions.AnyNewLine makes ^, $, and . treat all Unicode newline
         // sequences as line terminators, not just \n.
         var matches = LinePattern().Matches(text);
 
-        Console.WriteLine(matches.Count); // 4        
+        foreach (Match match in matches)
+        {
+            AnsiConsole.MarkupLine($"  [bold green]Match:[/] {match.Value}");
+        }
+
+        AnsiConsole.MarkupLine($"  [bold green]Count:[/] {matches.Count}");        
     }
 
     [GeneratedRegex(@"^line\d$", 
