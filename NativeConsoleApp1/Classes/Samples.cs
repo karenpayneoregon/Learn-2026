@@ -1,12 +1,13 @@
-﻿using System.Diagnostics;
+﻿using Serilog;
 using Spectre.Console;
 using SpectreConsoleHelperLibrary;
+using System.Diagnostics;
 using System.Globalization;
-using Serilog;
+using System.Text.RegularExpressions;
 
 namespace NativeConsoleApp1.Classes;
 
-public class Samples
+public partial class Samples
 {
     /// <summary>
     /// Demonstrates an incorrect attempt to parse a string into an integer, 
@@ -215,14 +216,41 @@ public class Samples
         Console.WriteLine($"Case-insensitive equal: {caseInsensitiveEqual}"); // True
 
 
-        char chA = 'A';
-        char chB = 'B';
-
-        Console.WriteLine(chA.Equals('a',
+        const char chA = 'A';
+        Console.WriteLine(chA.Equals('a', 
             StringComparison.CurrentCultureIgnoreCase));
-
+        
+        char chB = 'B';
         Console.WriteLine('b'.Equals(chB));
     }
+
+    /// <summary>
+    /// Demonstrates the use of <see cref="RegexOptions.AnyNewLine"/> to handle 
+    /// all Unicode newline sequences as line terminators in regular expressions.
+    ///
+    /// https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries#anynewline-option
+    /// 
+    /// </summary>
+    /// <remarks>
+    /// This method uses a regular expression pattern to match lines in a text 
+    /// containing various newline sequences, such as \r\n, \u0085, and \u2028.
+    /// The <see cref="RegexOptions.AnyNewLine"/> option ensures that these 
+    /// sequences are treated as line terminators.
+    /// </remarks>
+    public static void RegexAnyNewLineDemo()
+    {
+        string text = "line1\r\nline2\u0085line3\u2028line4";
+
+        // RegexOptions.AnyNewLine makes ^, $, and . treat all Unicode newline
+        // sequences as line terminators, not just \n.
+        var matches = LinePattern().Matches(text);
+
+        Console.WriteLine(matches.Count); // 4        
+    }
+
+    [GeneratedRegex(@"^line\d$", 
+        RegexOptions.Multiline | RegexOptions.AnyNewLine)]
+    private static partial Regex LinePattern();
 
     /// <summary>
     /// Demonstrates the use of a key-based equality comparer to identify and group tuples by their name.

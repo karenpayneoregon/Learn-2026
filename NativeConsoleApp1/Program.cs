@@ -14,8 +14,8 @@ namespace NativeConsoleApp1
         {
             
             await Task.Delay(1);
-            Samples.ErrorLogging();
-            Samples.TryParsePartialDemo();
+            //Samples.ErrorLogging();
+            Samples.RegexAnyNewLineDemo();
             //await Samples.ReadAllLinesDemo();
 
            		
