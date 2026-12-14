@@ -257,8 +257,19 @@ public partial class Samples
         AnsiConsole.MarkupLine($"  [bold green]Count:[/] {matches.Count}");        
     }
 
-    [GeneratedRegex(@"^line\d$", 
-        RegexOptions.Multiline | RegexOptions.AnyNewLine)]
+    /// <summary>
+    /// Creates a regular expression to match lines that start with "line" followed by a digit.
+    /// </summary>
+    /// <remarks>
+    /// This method generates a compiled regular expression with the pattern <c>^line\d$</c>, 
+    /// which matches lines that begin with "line" and end with a single digit. 
+    /// The regular expression is configured with <see cref="RegexOptions.Multiline"/> 
+    /// and <see cref="RegexOptions.AnyNewLine"/> to handle multiple lines and all Unicode newline sequences.
+    /// </remarks>
+    /// <returns>
+    /// A <see cref="Regex"/> instance configured with the specified pattern and options.
+    /// </returns>
+    [GeneratedRegex(@"^line\d$", RegexOptions.Multiline | RegexOptions.AnyNewLine)]
     private static partial Regex LinePattern();
 
     /// <summary>
