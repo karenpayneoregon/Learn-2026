@@ -42,7 +42,7 @@ See [ASP.NET Core/Razor pages Secret Manager](https://dev.to/karenpayneoregon/as
 
 ## In memory
 
-
+here for demonstration purposes only.  In a real application, you would not store secrets in memory like this.
 
 ```json
 {

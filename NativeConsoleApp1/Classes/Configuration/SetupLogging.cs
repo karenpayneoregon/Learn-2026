@@ -17,7 +17,7 @@ internal class SetupLogging
     
     public static void Production()
     {
-        // In production, you might want to log to a different location or use different settings.
+        // In production, you want to log to a different location or use different settings.
         Log.Logger = new LoggerConfiguration()
             .WriteTo.File(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "LogFiles", $"{Now.Year}-{Now.Month:D2}-{Now.Day:D2}", "Log.txt"),
                 rollingInterval: RollingInterval.Infinite,
