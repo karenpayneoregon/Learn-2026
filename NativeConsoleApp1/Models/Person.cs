@@ -1,4 +1,5 @@
-﻿using NativeConsoleApp1.Interfaces;
+﻿using NativeConsoleApp1.Classes.Extensions;
+using NativeConsoleApp1.Interfaces;
 
 namespace NativeConsoleApp1.Models;
 
@@ -18,6 +19,14 @@ public class Person : IIdentity
     }
 
     public int Identifier { get; set; }
-    public required string FirstName { get; set; }
-    public required string LastName { get; set; }
+    public required string FirstName
+    {
+        get;
+        set => field = value.CapitalizeFirstLetter()!;
+    }
+    public required string LastName
+    {
+        get;
+        set => field = value.CapitalizeFirstLetter()!;
+    }
 }
