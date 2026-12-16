@@ -3,11 +3,11 @@
 namespace NativeConsoleApp1.Models;
 
 /// <summary>
-/// Represents a person with an identity.
+/// Represents a person with identifiable properties such as first name, last name, and a unique identifier.
 /// </summary>
 /// <remarks>
-/// This class implements the <see cref="Interfaces.IIdentity"/> interface,
-/// providing an identifier for the person.
+/// This class implements the <see cref="IIdentity"/> interface, 
+/// ensuring that it provides a unique identifier.
 /// </remarks>
 public class Person : IIdentity
 {
@@ -18,4 +18,6 @@ public class Person : IIdentity
     }
 
     public int Identifier { get; set; }
+    public required string FirstName { get; set; }
+    public required string LastName { get; set; }
 }
