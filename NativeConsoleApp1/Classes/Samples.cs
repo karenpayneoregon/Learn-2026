@@ -1,9 +1,13 @@
-﻿using Serilog;
+﻿using NativeConsoleApp1.Models;
+using Serilog;
 using Spectre.Console;
 using SpectreConsoleHelperLibrary;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
+
+using NativeConsoleApp1.Classes.Extensions;
+using ValidationResult = FluentValidation.Results.ValidationResult;
 
 namespace NativeConsoleApp1.Classes;
 
@@ -23,6 +27,9 @@ public partial class Samples
     /// </remarks>
     public static void StringToIntWrong1()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         try
         {
             var invalidNumber = "abc123";
@@ -56,6 +63,9 @@ public partial class Samples
     /// <exception cref="Exception">Thrown when an unexpected error occurs during parsing.</exception>
     public static void StringToIntWrong2()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         try
         {
             var invalidNumber = RemoveNonDigits("abc123");
@@ -102,6 +112,8 @@ public partial class Samples
     public static void StringToIntRight()
     {
 
+        SpectreConsoleHelpers.PrintPink();
+        
         var invalidNumber = "abc123";
 
         // conventional if statement
@@ -133,6 +145,9 @@ public partial class Samples
     /// </exception>
     public static void ErrorLogging()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         try
         {
             throw new InvalidOperationException("This is a test exception for logging.");
@@ -155,6 +170,9 @@ public partial class Samples
     /// </remarks>
     public static void TryParsePartialDemo()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         List<string> temperatures = ["32C", "45F", "28C"];
 
         foreach (var (index, temperature) in temperatures.Index())
@@ -183,6 +201,9 @@ public partial class Samples
     /// </remarks>
     public static void FormatProviderDemo()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         var number = 1_234_567.89;
 
         // Using InvariantCulture
@@ -206,6 +227,9 @@ public partial class Samples
 
     public static void CharAddStringComparisonDemo()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         string str1 = "Hello";
         string str2 = "hello";
         // Case-sensitive comparison
@@ -283,6 +307,8 @@ public partial class Samples
     public static void EqualityComparerNet11Demo()
     {
 
+        SpectreConsoleHelpers.PrintPink();
+
         // Create an equality comparer based on a key selector
         var byName = EqualityComparer<(string Name, int Age)>
             .Create(p => p.Name);
@@ -300,6 +326,9 @@ public partial class Samples
 
     public static async Task ReadAllLinesDemo()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         const string path = "TextFiles\\People.txt";
 
         if (!File.Exists(path))
@@ -331,6 +360,9 @@ public partial class Samples
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     public static async Task RunAndCaptureTextAsyncDemo()
     {
+
+        SpectreConsoleHelpers.PrintPink();
+        
         var result = await Process.RunAndCaptureTextAsync(
             "git", ["--version"]);
 
@@ -352,5 +384,75 @@ public partial class Samples
             Console.WriteLine(output.StandardOutput.TrimEnd());
     }
 
+    /// <summary>
+    /// Validates a bank account instance and displays the validation results.
+    /// </summary>
+    /// <remarks>
+    /// This method creates a <see cref="BankAccount"/> instance and validates it using the <see cref="BankAccountValidations.AllRules(BankAccount)"/> extension method.
+    /// If the validation succeeds, a success message is displayed. Otherwise, the validation errors are enumerated and displayed.
+    /// </remarks>
+    public static void ValidBankAccountValidation()
+    {
 
+        SpectreConsoleHelpers.PrintPink();
+        
+        BankAccount account = new()
+        {
+            Id = 1,
+            Balance = 10m
+        };
+
+        ValidationResult validationResult = account.AllRules();
+        
+        if (validationResult.IsValid)
+        {
+            Console.WriteLine("Bank account is valid.");
+        }
+        else
+        {
+            Console.WriteLine("Bank account is invalid:");
+            foreach (var error in validationResult.Errors)
+            {
+                Console.WriteLine($" - {error.ErrorMessage}");
+                Log.Information("Validation error: {ErrorMessage}", 
+                    error.ErrorMessage);
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Validates a bank account using specific validation rules and logs the results.
+    /// </summary>
+    /// <remarks>
+    /// This method creates a <see cref="BankAccount"/> instance, applies the "Balance" validation rule,
+    /// and logs whether the account is valid or invalid. If invalid, it outputs the validation errors.
+    /// </remarks>
+    public static void InValidBankAccountValidation()
+    {
+
+        SpectreConsoleHelpers.PrintPink();
+        
+        BankAccount account = new()
+        {
+            Id = 0,
+            Balance = 0m
+        };
+
+        ValidationResult validationResult = account.SelectedRules("Balance");
+
+        if (validationResult.IsValid)
+        {
+            Console.WriteLine("Bank account is valid.");
+        }
+        else
+        {
+            Console.WriteLine("Bank account is invalid:");
+            foreach (var error in validationResult.Errors)
+            {
+                Console.WriteLine($" - {error.ErrorMessage}");
+                Log.Information("Validation error: {ErrorMessage}", 
+                    error.ErrorMessage);
+            }
+        }
+    }
 }

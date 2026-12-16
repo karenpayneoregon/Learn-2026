@@ -1,10 +1,13 @@
 ﻿using NativeConsoleApp1.Classes;
+using NativeConsoleApp1.Classes.Extensions;
+using NativeConsoleApp1.Models;
 using Spectre.Console;
 using SpectreConsoleHelperLibrary;
 using System.Diagnostics;
 using System.Globalization;
 using System.Numerics;
 using System.Text;
+using ValidationResult = FluentValidation.Results.ValidationResult;
 
 namespace NativeConsoleApp1
 {
@@ -15,11 +18,13 @@ namespace NativeConsoleApp1
             
             await Task.Delay(1);
             //Samples.ErrorLogging();
-            Samples.RegexAnyNewLineDemo();
+            //Samples.RegexAnyNewLineDemo();
             //await Samples.ReadAllLinesDemo();
 
-           		
+            Samples.ValidBankAccountValidation();
+            Samples.InValidBankAccountValidation();
 
+            
 
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);
