@@ -9,10 +9,10 @@ public class FirstLastNameValidator : AbstractValidator<Person3>
     {
 
         RuleFor(x => x.FirstName)
-            .NotEmpty();
+            .NotEmpty().MinimumLength(3);
 
         RuleFor(x => x.LastName)
-            .NotEmpty();
+            .NotEmpty().MinimumLength(3);
 
     }
 }

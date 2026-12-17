@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Numerics;
 using System.Text;
+using NativeConsoleApp1.Validators;
 using ValidationResult = FluentValidation.Results.ValidationResult;
 
 namespace NativeConsoleApp1
@@ -21,15 +22,51 @@ namespace NativeConsoleApp1
             //Samples.RegexAnyNewLineDemo();
             //await Samples.ReadAllLinesDemo();
 
-            Samples.ValidBankAccountValidation();
-            Samples.InValidBankAccountValidation();
+            //Samples.ValidBankAccountValidation();
+            //Samples.InValidBankAccountValidation();
 
-            
+            ValidatePersonInput();
 
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);
 
             SpectreConsoleHelpers.ExitPromptStandard();
+        }
+
+        /// <summary>
+        /// Validates user input for a person object and displays validation errors if any.
+        /// </summary>
+        /// <remarks>
+        /// This method repeatedly prompts the user for input until the input is valid or the maximum number of attempts is exceeded.
+        /// Validation errors are displayed in the console for each invalid input.
+        /// </remarks>
+        private static void ValidatePersonInput()
+        {
+            int tried = 0;
+            while (true)
+            {
+                ValidationResult result = PersonSamples.GetPerson();
+                if (!result.IsValid )
+                {
+                    foreach (var error in result.Errors)
+                    {
+                        Console.WriteLine(error.ErrorMessage);
+                    }
+
+                    Console.ReadLine();
+                    tried++;
+
+                    if (tried >=4)
+                    {
+                        Console.WriteLine("Exceeded");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Valid");
+                    break;
+                }
+            }
         }
 
         /// <summary>

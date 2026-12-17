@@ -21,7 +21,7 @@ public class PersonValidator : AbstractValidator<Person3>
 
         Include(new FirstLastNameValidator());
         
-        RuleFor(x => x.BirthDate)
+        RuleFor<DateOnly>(x => x.BirthDate)
             .BirthDateRule();
 
     }

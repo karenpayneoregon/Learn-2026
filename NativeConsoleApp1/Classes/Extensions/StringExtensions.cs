@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Text;
+﻿using System.Globalization;
 
 namespace NativeConsoleApp1.Classes.Extensions;
 
+/// <summary>
+/// Provides extension methods for working with strings.
+/// </summary>
 public static class StringExtensions
 {
     extension(string? source)
@@ -18,6 +18,7 @@ public static class StringExtensions
         /// </returns>
         public string? CapitalizeFirstLetter()
             => string.IsNullOrWhiteSpace(source) ?
-                source : char.ToUpper(source[0], CultureInfo.CurrentCulture) + source.AsSpan(1).ToString().ToLower();
+                source : char.ToUpper(source[0], 
+                    CultureInfo.CurrentCulture) + source.AsSpan(1).ToString().ToLower();
     }
 }
