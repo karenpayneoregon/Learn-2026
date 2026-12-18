@@ -40,34 +40,36 @@ namespace NativeConsoleApp1
         /// This method repeatedly prompts the user for input until the input is valid or the maximum number of attempts is exceeded.
         /// Validation errors are displayed in the console for each invalid input.
         /// </remarks>
-        private static void ValidatePersonInput()
+    private static void ValidatePersonInput()
+    {
+        int tried = 0;
+        while (true)
         {
-            int tried = 0;
-            while (true)
+            ValidationResult result = PersonSamples.GetPerson();
+            if (!result.IsValid )
             {
-                ValidationResult result = PersonSamples.GetPerson();
-                if (!result.IsValid )
+                foreach (var error in result.Errors)
                 {
-                    foreach (var error in result.Errors)
-                    {
-                        Console.WriteLine(error.ErrorMessage);
-                    }
-
-                    Console.ReadLine();
-                    tried++;
-
-                    if (tried >=4)
-                    {
-                        Console.WriteLine("Exceeded");
-                    }
+                    //Console.WriteLine(error.ErrorMessage);
                 }
-                else
+
+                AnsiConsole.MarkupLine("Press [yellow]ENTER[/] to try again");
+                Console.ReadLine();
+                tried++;
+
+                if (tried >=3)
                 {
-                    Console.WriteLine("Valid");
+                    Console.WriteLine("Exceeded maximum attempts");
                     break;
                 }
             }
+            else
+            {
+                Console.WriteLine("Valid model");
+                break;
+            }
         }
+    }
 
         /// <summary>
         /// Displays an exit message prompting the user to press ENTER to exit the application.
