@@ -24,13 +24,33 @@ namespace NativeConsoleApp1
 
             //Samples.ValidBankAccountValidation();
             //Samples.InValidBankAccountValidation();
+            //ValidatePersonInput();
 
-            ValidatePersonInput();
+            //Samples.CsvValidation();
+
+
+            ImportContactsWithValidation();
 
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);
 
             SpectreConsoleHelpers.ExitPromptStandard();
+        }
+
+        private static void ImportContactsWithValidation()
+        {
+            ContactImporter importer = new();
+
+            ImportResult<Contact> result = importer.Import("TextFiles\\Contacts.csv");
+
+            Console.WriteLine($"Imported: {result.SuccessCount}");
+            Console.WriteLine($"Rejected: {result.ErrorCount}");
+            Console.WriteLine($"Successful: {result.IsSuccessful}");
+
+            foreach (var error in result.Errors)
+            {
+                Console.WriteLine($"Row {error.RowNumber}: {error.Message}");
+            }
         }
 
         /// <summary>
