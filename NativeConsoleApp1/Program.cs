@@ -8,6 +8,7 @@ using System.Globalization;
 using System.Numerics;
 using System.Text;
 using NativeConsoleApp1.Validators;
+using Serilog;
 using ValidationResult = FluentValidation.Results.ValidationResult;
 
 namespace NativeConsoleApp1
@@ -39,9 +40,10 @@ namespace NativeConsoleApp1
 
         private static void ImportContactsWithValidation()
         {
-            ContactImporter importer = new();
+            ContactValidator validator = new();
+            ContactImporter importer = new(validator);
 
-            ImportResult<Contact> result = importer.Import("TextFiles\\Contacts.csv");
+            var result = importer.Import("TextFiles\\Contacts.csv");
 
             Console.WriteLine($"Imported: {result.SuccessCount}");
             Console.WriteLine($"Rejected: {result.ErrorCount}");
@@ -50,6 +52,8 @@ namespace NativeConsoleApp1
             foreach (var error in result.Errors)
             {
                 Console.WriteLine($"Row {error.RowNumber}: {error.Message}");
+                Log.Information("Row {RowNumber}: {Message}", 
+                    error.RowNumber, error.Message);
             }
         }
 

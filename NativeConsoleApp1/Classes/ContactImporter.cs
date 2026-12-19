@@ -1,27 +1,33 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Globalization;
+﻿using FluentValidation;
 using Microsoft.VisualBasic.FileIO;  // For TextFieldParser
 using NativeConsoleApp1.Models;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 
 namespace NativeConsoleApp1.Classes;
 
-public class ContactImporter
+public class ContactImporter(IValidator<Contact> validator)
 {
-
     /// <summary>
-    /// Imports contacts from a CSV file and validates the data.
+    /// Validates and imports contact records from a specified CSV file.
     /// </summary>
-    /// <param name="fileName">The path to the CSV file containing contact data.</param>
+    /// <param name="fileName">
+    /// The path to the CSV file containing contact records.
+    /// </param>
     /// <returns>
-    /// An <see cref="ImportResult{Contact}"/> containing the successfully imported contacts 
-    /// and any errors encountered during the import process.
+    /// An <see cref="ImportResult{Contact}"/> object containing the successfully imported
+    /// contacts and any errors encountered during the import process.
     /// </returns>
     /// <exception cref="ArgumentException">
     /// Thrown when <paramref name="fileName"/> is null, empty, or consists only of white-space characters.
     /// </exception>
     /// <exception cref="InvalidDataException">
-    /// Thrown when the CSV file has invalid column headers or other structural issues.
+    /// Thrown when the CSV file contains invalid column headers.
     /// </exception>
+    /// <remarks>
+    /// The method reads the CSV file, validates each record using FluentValidation, and checks for duplicate identifiers.
+    /// Records with validation errors or malformed data are added to the error list in the result.
+    /// </remarks>
     public ImportResult<Contact> Import(string fileName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
@@ -29,6 +35,7 @@ public class ContactImporter
         ImportResult<Contact> result = new();
         HashSet<int> identifiers = [];
 
+        // Use TextFieldParser to read the CSV file. VB.NET
         using TextFieldParser parser = new(fileName);
 
         parser.TextFieldType = FieldType.Delimited;
@@ -36,7 +43,6 @@ public class ContactImporter
         parser.HasFieldsEnclosedInQuotes = true;
         parser.TrimWhiteSpace = true;
 
-        // Read and validate column headers.
         string[] expectedHeaders =
         [
             "Id",
@@ -47,9 +53,10 @@ public class ContactImporter
             "BirthDate"
         ];
 
-        var headers = parser.ReadFields();
+        string[]? headers = parser.ReadFields();
 
-        if (headers is null || !headers.SequenceEqual(expectedHeaders, StringComparer.OrdinalIgnoreCase))        {
+        if (headers is null || !headers.SequenceEqual(expectedHeaders, StringComparer.OrdinalIgnoreCase))
+        {
             throw new InvalidDataException("Invalid CSV column headers.");
         }
 
@@ -94,8 +101,12 @@ public class ContactImporter
                     BirthDate = birthDate
                 };
 
-                var errors = Validate(contact);
+                // Perform FluentValidation validation.
+                var validationResult = validator.Validate(contact);
+                List<string> errors = [.. validationResult.Errors.Select(error => error.ErrorMessage)
+                ];
 
+                // Check for duplicate identifiers.
                 if (identifiers.Contains(contact.Id))
                 {
                     errors.Add($"Duplicate Id: {contact.Id}");
@@ -103,9 +114,7 @@ public class ContactImporter
 
                 if (errors.Count > 0)
                 {
-                    AddError(result, rowNumber,
-                        string.Join("; ", errors));
-
+                    AddError(result, rowNumber, string.Join("; ", errors));
                     continue;
                 }
 
@@ -122,42 +131,8 @@ public class ContactImporter
     }
 
     /// <summary>
-    /// Validates contact properties and business rules.
+    /// Adds an import error to the result.
     /// </summary>
-    private static List<string> Validate(Contact contact)
-    {
-        ValidationContext context = new(contact);
-        List<ValidationResult> validationResults = [];
-
-        Validator.TryValidateObject(
-            contact,
-            context,
-            validationResults,
-            validateAllProperties: true);
-
-        var errors = validationResults
-            .Select(item => item.ErrorMessage!)
-            .ToList();
-
-        if (contact.BirthDate == DateTime.MinValue)
-        {
-            errors.Add("BirthDate is required.");
-        }
-        else if (contact.BirthDate.Date > DateTime.Today)
-        {
-            errors.Add("BirthDate cannot be in the future.");
-        }
-
-        return errors;
-    }
-
-
-    /// <summary>
-    /// Adds an error to the import result with the specified row number and error message.
-    /// </summary>
-    /// <param name="result">The import result to which the error will be added.</param>
-    /// <param name="rowNumber">The row number in the CSV file where the error occurred.</param>
-    /// <param name="message">The error message describing the issue.</param>
     private static void AddError(ImportResult<Contact> result, int rowNumber, string message)
     {
         result.Errors.Add(new ImportError
