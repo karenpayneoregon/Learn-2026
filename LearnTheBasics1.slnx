@@ -23,6 +23,10 @@
   <Folder Name="/The basics/Console projects/Native/">
     <Project Path="NativeConsoleApp1/NativeConsoleApp1.csproj" />
   </Folder>
+  <Folder Name="/The basics/Console projects/Simple Validation/">
+    <Project Path="BasicValidationApp/BasicValidationApp.csproj" Id="bc29587c-0c04-4ee6-bfab-209ca76eee33" />
+    <Project Path="BasicValidationClassLibrary/BasicValidationClassLibrary.csproj" Id="465dcaf4-3c43-4ab8-8f38-9766af16806a" />
+  </Folder>
   <Folder Name="/The basics/Console projects/Spectre Console/">
     <Project Path="ConsoleUserInputSamplesApp/ConsoleUserInputSamplesApp.csproj" />
     <Project Path="SpectreConsoleMenuApp/SpectreConsoleMenuApp.csproj" />

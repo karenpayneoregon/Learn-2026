@@ -164,7 +164,7 @@ public class Prompts
     /// Prompt for a DateOnly, with optional prompt and default as 
     /// </summary>
     /// <returns>A nullable DateOnly</returns>
-    public static DateOnly? GetDateOnly(DateOnly? defaultDate = null)
+    public static DateOnly? GetDateOnly(string title = "Enter a date", DateOnly? defaultDate = null)
     {
         var defaultValue = new DateOnly(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
         if (defaultDate.HasValue)

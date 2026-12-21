@@ -1,12 +1,12 @@
-﻿using NativeConsoleApp1.Models;
+﻿using NativeConsoleApp1.Classes.Extensions;
+using NativeConsoleApp1.Models;
+using NativeConsoleApp1.Validators;
 using Serilog;
 using Spectre.Console;
 using SpectreConsoleHelperLibrary;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
-
-using NativeConsoleApp1.Classes.Extensions;
 using ValidationResult = FluentValidation.Results.ValidationResult;
 
 namespace NativeConsoleApp1.Classes;
@@ -460,5 +460,53 @@ public partial class Samples
     {
         DateTime? date1 = Conversions.ConvertToDateTime("12/17/2012 10:15:57 PM");
         DateTime? date2 = Conversions.ConvertToDateTime("2/25/1998 2:45:55 AM");
+    }
+
+    public static void ValidateContact()
+    {
+        Contact contact = new()
+        {
+            Id = 1,
+            FirstName = "John",
+            LastName = "Doe",
+            BirthDate = new DateTime(1990, 1, 1),
+            Phone = "123-456-7890",
+            Email = "john.doe@example.com"
+        };
+
+        ContactValidator validator = new();
+        var result = validator.Validate(contact);
+
+        if (result.IsValid)
+        {
+            Console.WriteLine("Contact is valid.");
+        }
+        else
+        {
+            Console.WriteLine("Contact is invalid:");
+            foreach (var error in result.Errors)
+            {
+                Console.WriteLine($" - {error.ErrorMessage}");
+            }
+        }
+    }
+
+    public static void ImportContactsWithValidation()
+    {
+        ContactValidator validator = new();
+        ContactImporter importer = new(validator);
+
+        var result = importer.Import("TextFiles\\Contacts.csv");
+
+        Console.WriteLine($"Imported: {result.SuccessCount}");
+        Console.WriteLine($"Rejected: {result.ErrorCount}");
+        Console.WriteLine($"Successful: {result.IsSuccessful}");
+
+        foreach (var error in result.Errors)
+        {
+            Console.WriteLine($"Row {error.RowNumber}: {error.Message}");
+            Log.Information("Row {RowNumber}: {Message}",
+                error.RowNumber, error.Message);
+        }
     }
 }

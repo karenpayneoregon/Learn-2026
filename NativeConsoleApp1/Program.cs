@@ -28,34 +28,19 @@ namespace NativeConsoleApp1
             //ValidatePersonInput();
 
             //Samples.CsvValidation();
-
-
-            ImportContactsWithValidation();
+            Samples.ImportContactsWithValidation();
+            Console.WriteLine();
 
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);
 
             SpectreConsoleHelpers.ExitPromptStandard();
         }
+        
+        
 
-        private static void ImportContactsWithValidation()
-        {
-            ContactValidator validator = new();
-            ContactImporter importer = new(validator);
 
-            var result = importer.Import("TextFiles\\Contacts.csv");
 
-            Console.WriteLine($"Imported: {result.SuccessCount}");
-            Console.WriteLine($"Rejected: {result.ErrorCount}");
-            Console.WriteLine($"Successful: {result.IsSuccessful}");
-
-            foreach (var error in result.Errors)
-            {
-                Console.WriteLine($"Row {error.RowNumber}: {error.Message}");
-                Log.Information("Row {RowNumber}: {Message}", 
-                    error.RowNumber, error.Message);
-            }
-        }
 
         /// <summary>
         /// Validates user input for a person object and displays validation errors if any.
