@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/WinFormsControlLibrary1/UserControl1.cs
+/WinFormsControlLibrary1/UserControl1.Designer.cs
+/WinFormsControlLibrary1/UserControl1.resx
