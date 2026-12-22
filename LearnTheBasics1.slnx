@@ -9,7 +9,10 @@
     <File Path="CheatSheets/csharp-cheatsheet.pdf" />
   </Folder>
   <Folder Name="/Common/">
+    <Project Path="BasicValidationClassLibrary/BasicValidationClassLibrary.csproj" Id="465dcaf4-3c43-4ab8-8f38-9766af16806a" />
     <Project Path="EntityFrameworkLibrary/EntityFrameworkLibrary.csproj" Id="b727a676-5d58-44f8-a027-7770eeba5aba" />
+    <Project Path="TaskDialogLibrary/TaskDialogLibrary.csproj" />
+    <Project Path="WinFormsControlLibrary1/WinFormsControlLibrary1.csproj" Id="1f7957ef-5fd4-44ee-9473-1a4962c6902f" />
   </Folder>
   <Folder Name="/Debugging/" />
   <Folder Name="/Scripts/" />
@@ -25,7 +28,6 @@
   </Folder>
   <Folder Name="/The basics/Console projects/Simple Validation/">
     <Project Path="BasicValidationApp/BasicValidationApp.csproj" Id="bc29587c-0c04-4ee6-bfab-209ca76eee33" />
-    <Project Path="BasicValidationClassLibrary/BasicValidationClassLibrary.csproj" Id="465dcaf4-3c43-4ab8-8f38-9766af16806a" />
   </Folder>
   <Folder Name="/The basics/Console projects/Spectre Console/">
     <Project Path="ConsoleUserInputSamplesApp/ConsoleUserInputSamplesApp.csproj" />
@@ -39,9 +41,11 @@
   <Folder Name="/The basics/Console projects/Templates/">
     <Project Path="ConsoleNet11Template/ConsoleNet11Template.csproj" Id="46d43ca3-3aa3-439f-a58c-e271f306353f" />
   </Folder>
-  <Folder Name="/The basics/Window Forms/">
+  <Folder Name="/The basics/Test projects/">
+    <Project Path="FluentValidationTestProject1/FluentValidationTestProject1.csproj" Id="5b740404-ad8e-4ab0-800e-e32111ed65b6" />
+  </Folder>
+  <Folder Name="/The basics/Window Forms projects/">
     <File Path="readme1.md" />
-    <Project Path="TaskDialogLibrary/TaskDialogLibrary.csproj" />
     <Project Path="WinFormsCodeSamplesApp1/WinFormsCodeSamplesApp1.csproj" />
   </Folder>
   <Folder Name="/Working with data/" />
