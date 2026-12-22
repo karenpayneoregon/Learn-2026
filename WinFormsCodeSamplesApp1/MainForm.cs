@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using BasicValidationClassLibrary.Models;
 using BasicValidationClassLibrary.Validators;
+using FluentValidation.Results;
 using WinFormsCodeSamplesApp1.Classes;
 
 namespace WinFormsCodeSamplesApp1;
@@ -50,8 +51,8 @@ public partial class MainForm : Form
             BirthDate = birthDateDateTimePicker!.Value.ToDateOnly()
         };
 
-        var validator = new PersonValidator();
-        var validationResult = validator.Validate(person);
+        PersonValidator validator = new PersonValidator();
+        ValidationResult validationResult = validator.Validate(person);
 
         if (validationResult.IsValid)
             Debug.WriteLine("Validation succeeded!");

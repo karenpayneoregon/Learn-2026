@@ -1,5 +1,6 @@
 ﻿using BasicValidationClassLibrary.Models;
 using BasicValidationClassLibrary.Validators;
+using FluentValidation.Results;
 
 namespace FluentValidationTestProject1
 {
@@ -27,11 +28,11 @@ namespace FluentValidationTestProject1
         public void TestValidatePersonWithFutureBirthDate()
         {
             // Arrange
-            var person = MockData.GetInvalidPerson();
-            var validator = new PersonValidator();
+            Person person = MockData.GetInvalidPerson();
+            PersonValidator validator = new PersonValidator();
 
             // Act
-            var result = validator.Validate(person);
+            ValidationResult result = validator.Validate(person);
 
             // Assert
             Assert.IsFalse(result.IsValid, "Expected person with future birth date to fail validation.");
@@ -41,10 +42,10 @@ namespace FluentValidationTestProject1
         public void TestValidatePersonWithEmptyNames()
         {
             // Arrange
-            var person = MockData.GetInvalidPerson();
-            var validator = new PersonValidator();
+            Person person = MockData.GetInvalidPerson();
+            PersonValidator validator = new PersonValidator();
             // Act
-            var result = validator.Validate(person);
+            ValidationResult result = validator.Validate(person);
             // Assert
             Assert.IsFalse(result.IsValid, "Expected person with empty names to fail validation.");
         }
