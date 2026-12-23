@@ -1,7 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.VisualBasic.FileIO;  // For TextFieldParser
 using NativeConsoleApp1.Models;
-using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 
 namespace NativeConsoleApp1.Classes;
