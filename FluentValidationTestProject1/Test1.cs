@@ -120,26 +120,4 @@ namespace FluentValidationTestProject1
             Assert.IsFalse(result.IsValid, "Expected person with empty names to fail validation.");
         }
     }
-    
-    public static class MockData
-    {
-        public static Person GetValidPerson()
-        {
-            return new Person
-            {
-                FirstName = "John",
-                LastName = "Doe",
-                BirthDate = DateOnly.FromDateTime(DateTime.Now.AddYears(-30))
-            };
-        }
-        public static Person GetInvalidPerson()
-        {
-            return new Person
-            {
-                FirstName = "",
-                LastName = "",
-                BirthDate = DateOnly.FromDateTime(DateTime.Now.AddYears(1)) // Future date
-            };
-        }
-    }       
 }
