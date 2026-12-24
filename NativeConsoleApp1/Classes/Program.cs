@@ -1,6 +1,6 @@
-﻿using NativeConsoleApp1.Classes.Configuration;
-using SpectreConsoleHelperLibrary;
+﻿using SpectreConsoleHelperLibrary;
 using System.Runtime.CompilerServices;
+using ForTestraitClassLibrary.Classes.Configuration;
 
 namespace NativeConsoleApp1;
 

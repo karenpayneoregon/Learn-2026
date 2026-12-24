@@ -1,7 +1,7 @@
 ﻿using Serilog;
 using static System.DateTime;
 
-namespace NativeConsoleApp1.Classes.Configuration;
+namespace ForTestraitClassLibrary.Classes.Configuration;
 
 internal class SetupLogging
 {

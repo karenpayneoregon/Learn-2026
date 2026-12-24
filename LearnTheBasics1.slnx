@@ -14,6 +14,9 @@
     <Project Path="TaskDialogLibrary/TaskDialogLibrary.csproj" />
     <Project Path="WinFormsControlLibrary1/WinFormsControlLibrary1.csproj" Id="1f7957ef-5fd4-44ee-9473-1a4962c6902f" />
   </Folder>
+  <Folder Name="/Common/For TestTraits/">
+    <Project Path="ForTestraitClassLibrary/ForTestraitsClassLibrary.csproj" Id="1436c4f8-201a-46ca-8beb-62b863ec7d8e" />
+  </Folder>
   <Folder Name="/Debugging/" />
   <Folder Name="/Scripts/" />
   <Folder Name="/Solution Items/">
@@ -40,6 +43,9 @@
   </Folder>
   <Folder Name="/The basics/Console projects/Templates/">
     <Project Path="ConsoleNet11Template/ConsoleNet11Template.csproj" Id="46d43ca3-3aa3-439f-a58c-e271f306353f" />
+  </Folder>
+  <Folder Name="/The basics/Console projects/variations/">
+    <Project Path="ConsoleApp1/ConsoleApp1.csproj" Id="55287e77-04e7-449d-8d7f-fd11277156d6" />
   </Folder>
   <Folder Name="/The basics/Test projects/">
     <Project Path="FluentValidationTestProject1/FluentValidationTestProject1.csproj" Id="5b740404-ad8e-4ab0-800e-e32111ed65b6" />
