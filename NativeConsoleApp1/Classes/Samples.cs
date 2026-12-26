@@ -168,7 +168,7 @@ public partial class Samples
     /// It uses the <c>TryParsePartial</c> method to extract the numeric portion of each string, 
     /// determine the number of characters consumed during parsing, and display the results.
     /// </remarks>
-    public static void TryParsePartialDemo()
+    public static void IntegerTryParsePartialDemo()
     {
 
         SpectreConsoleHelpers.PrintPink();
@@ -191,6 +191,45 @@ public partial class Samples
         }
     }
 
+    public static void DemoLinesInString()
+    {
+        SpectreConsoleHelpers.PrintPink();
+        
+        string text = """
+                      Line 1
+                      Line 2
+                      Line 3
+                      """;
+        var lines = text.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+        foreach (var (index, line) in lines.Index())
+        {
+            AnsiConsole.MarkupLine($"{index,-4}Line: [yellow]{line}[/]");
+            Log.Information("Line {Index}: {Line}", index, line);
+        }
+    }
+
+    public static void DecimalTryParsePartialDemo()
+    {
+
+        SpectreConsoleHelpers.PrintPink();
+
+        List<string> temperatures = ["32.9C", "45.3F", "28.6C"];
+
+        foreach (var (index, temperature) in temperatures.Index())
+        {
+
+            decimal.TryParsePartial(
+                temperature,
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out decimal result,
+                out int consumed);
+            var lastCharacter = temperature[^1];
+
+            AnsiConsole.MarkupLine($"{index,-4}Temperature: [yellow]{result}[/][green bold]{lastCharacter}[/]");
+            Log.Information("Temperature {T} last char {LC}", result, lastCharacter);
+        }
+    }
     /// <summary>
     /// Demonstrates how to format a numeric value as a string using different culture-specific format providers.
     /// </summary>
@@ -323,6 +362,12 @@ public partial class Samples
         Console.WriteLine(people.Count); // 2 
 
     }
+
+
+    /// <summary>
+    /// Reads all lines from a specified text file asynchronously and displays them in the console.
+    /// </summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
 
     public static async Task ReadAllLinesDemo()
     {

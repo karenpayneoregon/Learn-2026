@@ -10,11 +10,11 @@ namespace FluentValidationTestProject1
     public sealed partial class Test1
     {
         /// <summary>
-        /// Tests the validation logic for the <see cref="ForTestraitsClassLibrary.Models.BankAccount"/> model.
+        /// Tests the validation logic for the <see cref="BankAccount"/> model.
         /// </summary>
         /// <remarks>
-        /// This test ensures that a valid bank account passes validation using the <see cref="ForTestraitsClassLibrary.Validators.BankAccountValidator"/>.
-        /// It verifies that the validation rules defined for the <see cref="ForTestraitsClassLibrary.Models.BankAccount"/> class are functioning as expected.
+        /// This test ensures that a valid bank account passes validation using the <see cref="BankAccountValidator"/>.
+        /// It verifies that the validation rules defined for the <see cref="BankAccount"/> class are functioning as expected.
         /// </remarks>
         /// <example>
         /// A valid bank account with a non-zero balance and a valid account number should pass validation.
@@ -24,7 +24,7 @@ namespace FluentValidationTestProject1
         public void TestValidateBankAccount()
         {
             // Arrange
-            BankAccount validBankAccount = new BankAccount { AccountNumber = "123456789", Balance = 1000.00m };
+            BankAccount validBankAccount = MockData.GetValidBankAccount();
             BankAccountValidator validator = new BankAccountValidator();
 
             // Act
@@ -35,12 +35,12 @@ namespace FluentValidationTestProject1
         }
 
         /// <summary>
-        /// Tests the validation logic for the <see cref="BasicValidationClassLibrary.Models.Person"/> model.
+        /// Tests the validation logic for the <see cref="Person"/> model.
         /// </summary>
         /// <remarks>
         /// This test ensures that a valid person passes validation and an invalid person fails validation
-        /// using the <see cref="BasicValidationClassLibrary.Validators.PersonValidator"/>.
-        /// It verifies that the validation rules defined for the <see cref="BasicValidationClassLibrary.Models.Person"/> class
+        /// using the <see cref="PersonValidator"/>.
+        /// It verifies that the validation rules defined for the <see cref="Person"/> class
         /// are functioning as expected.
         /// </remarks>
         /// <example>

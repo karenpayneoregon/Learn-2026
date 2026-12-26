@@ -25,7 +25,7 @@ public partial class Test1
     [ClassInitialize()]
     public static void ClassInitialize(TestContext testContext)
     {
-        TestResults = new List<TestContext>();
+        TestResults = [];
     }
     public static List<TestContext> TestResults { get; private set; } = [];
 }
