@@ -10,7 +10,7 @@ Learn more: https://code.visualstudio.com/docs/copilot/customization/custom-inst
 
 <Commit message>
 
-The summary should be concise and descriptive using one paragraph.
+The summary should be concise and descriptive.
 
 After summary add by 'Karen Payne'
 
