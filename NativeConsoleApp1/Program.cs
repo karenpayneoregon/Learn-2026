@@ -39,7 +39,7 @@ namespace NativeConsoleApp1
             Console.WriteLine();
             
             //Samples.DemoLinesInString();
-
+            NumberDemos.DemoLinesInString();
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);
 
