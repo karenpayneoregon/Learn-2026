@@ -20,7 +20,7 @@ namespace NativeConsoleApp1
             
             await Task.Delay(1);
             //Samples.ErrorLogging();
-            Samples.RegexAnyNewLineDemo();
+            //Samples.RegexAnyNewLineDemo();
             //await Samples.ReadAllLinesDemo();
 
             //Samples.ValidBankAccountValidation();
@@ -32,14 +32,18 @@ namespace NativeConsoleApp1
             
             //Samples.IntegerTryParsePartialDemo();
             
-            Console.WriteLine();
+            //Console.WriteLine();
             
             //Samples.DecimalTryParsePartialDemo();
 
-            Console.WriteLine();
-            
+            //Console.WriteLine();
+
             //Samples.DemoLinesInString();
-            NumberDemos.DemoLinesInString();
+            //NumberDemos.DemoLinesInString();
+
+            CollectionSamples.EqualityComparerByBirthDateDemo();
+            CollectionSamples.EqualityComparerByNameDemo();
+            
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);
 
