@@ -29,11 +29,11 @@ namespace NativeConsoleApp1
 
             //Samples.CsvValidation();
             //Samples.ImportContactsWithValidation();
-            
+
             //Samples.IntegerTryParsePartialDemo();
-            
+
             //Console.WriteLine();
-            
+
             //Samples.DecimalTryParsePartialDemo();
 
             //Console.WriteLine();
@@ -41,9 +41,14 @@ namespace NativeConsoleApp1
             //Samples.DemoLinesInString();
             //NumberDemos.DemoLinesInString();
 
-            CollectionSamples.EqualityComparerByBirthDateDemo();
-            CollectionSamples.EqualityComparerByNameDemo();
-            
+            //CollectionSamples.EqualityComparerByBirthDateDemo();
+            //CollectionSamples.EqualityComparerByNameDemo();
+
+            //RegularExpressionDemos.RegexAnyNewLineDemo();
+
+            ExtensionBlockIndexers.Demo();
+
+
             string query = "Get %APPDATA%";
             string appdata = Environment.ExpandEnvironmentVariables(query);
 
