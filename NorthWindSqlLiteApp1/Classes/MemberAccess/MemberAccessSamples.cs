@@ -85,13 +85,13 @@ internal class MemberAccessSamples
     {
         try
         {
-            const string SqlServerQuery =
+            const string sqlServerQuery =
                 """
                 SELECT Max(Len(CompanyName))
                 FROM Customers
                 """;
 
-            const string SqliteQuery =
+            const string sqliteQuery =
                 """
                 SELECT MAX(LENGTH(CompanyName))
                 FROM Customers;
@@ -100,7 +100,7 @@ internal class MemberAccessSamples
 
             await using SqliteConnection cn = new(AppConnections.Instance.MainConnection);
 
-            var result = await cn.ExecuteScalarAsync<int?>(SqliteQuery);
+            var result = await cn.ExecuteScalarAsync<int?>(sqliteQuery);
 
             return result ?? -1;
         }

@@ -27,18 +27,19 @@ internal partial class Program
         //await Warmup();
         //MemberAccessSamples.NullCondition();
         //await ExecuteImplicitOperators();
-
         await PerformCustomerOperations();
         //await CustomerOperations.CityRemoveDiacritics();
         //PerformEmployeeOperations();
         //await PerformOrderOperations();
-
         //Console.WriteLine();
         //UtilityCode.GetModelNames();
 
         await using var context = new Context();
 
-        var names = context.Customers.IgnoreQueryFilters().Select(c => c.CompanyName).OrderBy(c => c).ToList();
+        var names = context.Customers
+            .IgnoreQueryFilters()
+            .Select(c => c.CompanyName).OrderBy(c => c)
+            .ToList();
         //names.ForEach(Console.WriteLine);
         
         SpectreConsoleHelpers.ExitPrompt(Justify.Left);
