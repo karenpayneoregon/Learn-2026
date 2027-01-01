@@ -46,7 +46,9 @@ namespace NativeConsoleApp1
 
             //RegularExpressionDemos.RegexAnyNewLineDemo();
 
-            ExtensionBlockIndexers.Demo();
+            //ExtensionBlockIndexers.Demo();
+
+            LabeledSample.Start();
 
 
             string query = "Get %APPDATA%";
