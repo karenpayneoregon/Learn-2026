@@ -32,11 +32,14 @@ public static class LabeledSample
             {
                 switch (command)
                 {
-                    case "skip": continue; // Next command.
+                    case "skip": 
+                        continue; // Next command.
 
-                    case "abortBatch": break inner; // Next batch.
+                    case "abortBatch": 
+                        break inner; // Next batch.
 
-                    case "end": break outer;
+                    case "end": 
+                        break outer;
                 }
 
                 Console.WriteLine($"Processing: {command}");
