@@ -6,6 +6,10 @@ namespace NativeConsoleApp1;
 
 internal partial class Program
 {
+    /// <summary>
+    /// Initializes development logging, console settings, and console encoding.
+    /// </summary>
+    /// <remarks>Runs automatically when the module initializes.</remarks>
     [ModuleInitializer]
     public static void Init()
     {
