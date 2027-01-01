@@ -4,7 +4,7 @@
 /// Provides sample command-processing logic that demonstrates labeled break and continue statements.
 /// </summary>
 /// <remarks>
-/// JetBrains code
+/// JetBrains code.
 /// </remarks>
 public static class LabeledSample
 {
